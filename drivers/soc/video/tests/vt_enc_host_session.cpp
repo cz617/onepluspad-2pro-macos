@@ -198,6 +198,8 @@ IOReturn deviceUnlockSurface(OSObject *, uint32_t options)
 } // namespace sm8750video
 
 extern "C" {
+// The running system (level 6), not the ladder: the host's step records are not written.
+bool sm8750_video_ladder(void) { return false; }
 bool sm8750_video_native_ready(void) { return host_stub::gNativeReady; }
 
 uint32_t sm8750_video_native_event_seq(void)
